@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Профиль пользователя{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4>Личный кабинет</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">Привет, {{ user.username }}!</h5>
+                <hr>
+                <p><strong>Email:</strong> {{ user.email }}</p>
+                <p><strong>ID пользователя:</strong> {{ user.id }}</p>
+                <p><strong>Дата регистрации:</strong> {{ user.created_at.strftime('%d.%m.%Y %H:%M') }}</p>
+                
+                <div class="alert alert-info mt-3">
+                    Это защищенная страница. Доступ к ней есть только у авторизованных пользователей.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
